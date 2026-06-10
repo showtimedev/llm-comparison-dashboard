@@ -1,6 +1,6 @@
 # LLM Comparison Dashboard
 
-> 🔗 **Live demo:** _add your Vercel URL here after deploying_ → `https://<your-app>.vercel.app`
+> 🔗 **Live demo:** https://llm-comparison-dashboard-shouken.netlify.app
 
 A lightweight full-stack web app for human-in-the-loop LLM evaluation. Enter a
 prompt, query two LLM APIs side-by-side, score each output against a structured
