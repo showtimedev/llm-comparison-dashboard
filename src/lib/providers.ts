@@ -4,12 +4,24 @@ import { demoResult } from "./demo";
 const OPENAI_MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-latest";
 
+/**
+ * Live mode is an explicit opt-in. We deliberately do NOT infer it from the
+ * presence of OPENAI_API_KEY / ANTHROPIC_API_KEY, because some hosts (e.g.
+ * Netlify's AI Gateway) auto-inject those variable names at runtime with
+ * proxy-scoped tokens. Inferring "live" from their mere presence would push
+ * the app out of demo mode unexpectedly. Set LLM_LIVE_MODE=true to enable
+ * real API calls.
+ */
+function liveModeEnabled(): boolean {
+  return /^(1|true|yes|on)$/i.test(process.env.LLM_LIVE_MODE ?? "");
+}
+
 export function hasOpenAIKey(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+  return liveModeEnabled() && Boolean(process.env.OPENAI_API_KEY);
 }
 
 export function hasAnthropicKey(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return liveModeEnabled() && Boolean(process.env.ANTHROPIC_API_KEY);
 }
 
 export function isDemoMode(): boolean {

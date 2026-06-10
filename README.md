@@ -31,12 +31,18 @@ used to rate model outputs — built to be runnable by anyone in **demo mode**
 
 ## Demo mode vs. live mode
 
-| Keys present                     | Behavior                                           |
-| -------------------------------- | -------------------------------------------------- |
-| None                             | Full demo mode — canned outputs, badge shown       |
-| `OPENAI_API_KEY` only            | OpenAI live, Anthropic demo                         |
-| `ANTHROPIC_API_KEY` only         | Anthropic live, OpenAI demo                         |
-| Both                             | Both live                                          |
+Live mode is an **explicit opt-in** via `LLM_LIVE_MODE=true`. It is *not*
+inferred from key presence — some hosts (notably Netlify's AI Gateway)
+auto-inject `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` at runtime, which would
+otherwise silently flip the app out of demo mode.
+
+| `LLM_LIVE_MODE` | Keys present              | Behavior                                     |
+| --------------- | ------------------------- | -------------------------------------------- |
+| unset / false   | (irrelevant)              | Full demo mode — canned outputs, badge shown |
+| true            | none                      | Demo mode (no keys to call with)             |
+| true            | `OPENAI_API_KEY` only     | OpenAI live, Anthropic demo                  |
+| true            | `ANTHROPIC_API_KEY` only  | Anthropic live, OpenAI demo                  |
+| true            | both                      | Both live                                    |
 
 Keys live only on the server (API route); they're never sent to the browser.
 
@@ -52,14 +58,14 @@ No keys needed — it runs in demo mode out of the box. To enable live calls:
 
 ```bash
 cp .env.example .env.local
-# fill in OPENAI_API_KEY and/or ANTHROPIC_API_KEY
+# set LLM_LIVE_MODE=true and fill in OPENAI_API_KEY and/or ANTHROPIC_API_KEY
 ```
 
 ## Deploy to Vercel
 
 1. Push this repo to GitHub.
 2. In [Vercel](https://vercel.com/new), import the repo (framework auto-detected as Next.js).
-3. (Optional) Add `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` under **Settings → Environment Variables**. Skip this to keep the deployment in demo mode.
+3. (Optional) To enable live calls, set `LLM_LIVE_MODE=true` plus `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` under **Settings → Environment Variables**. Leave `LLM_LIVE_MODE` unset to keep the deployment in demo mode.
 4. Deploy, then paste the resulting URL at the top of this README.
 
 > Deploy to Netlify instead: import the repo and use the official Next.js
